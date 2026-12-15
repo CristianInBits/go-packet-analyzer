@@ -1,0 +1,41 @@
+    #        TIME  PROTO  SOURCE                 DESTINATION              LEN  INFO
+    1    0.000000  TCP    192.0.2.10:51514       198.51.100.7:443          74  [SYN] seq=0 win=64240 len=0 HTTPS
+    2    0.012500  TCP    198.51.100.7:443       192.0.2.10:51514          74  [SYN,ACK] seq=0 ack=1 win=65160 len=0 HTTPS
+    3    0.025000  TCP    192.0.2.10:51514       198.51.100.7:443          54  [ACK] seq=1 ack=1 win=502 len=0 HTTPS
+    4    0.037500  TCP    192.0.2.10:51600       198.51.100.80:80         109  [PSH,ACK] seq=1 ack=1 win=502 len=55 HTTP
+    5    0.050000  UDP    192.0.2.10:53000       198.51.100.53:53          71  len=29 DNS
+    6    0.062500  UDP    198.51.100.53:53       192.0.2.10:53000          98  len=56 DNS
+    7    0.075000  ICMP   192.0.2.10             198.51.100.1              74  echo request id=1 seq=1
+    8    0.087500  ICMP   198.51.100.1           192.0.2.10                74  echo reply id=1 seq=1
+    9    0.100000  UDP    192.0.2.10:40000       198.51.100.53:5353        60  len=2 mDNS
+   10    0.112500  UDP    192.0.2.10:40001       198.51.100.53:9999        60  len=4
+   11    0.125000  ICMP   192.0.2.10             198.51.100.1            1514  echo request id=2 seq=1 (first fragment)
+   12    0.137500  IPv4   192.0.2.10             198.51.100.1             562  ICMP fragment, offset=1480 bytes (no transport header)
+   13    0.150000  TCP    192.0.2.10:51514       198.51.100.7:443          54  [RST,ACK] seq=1 ack=1 win=0 len=0 HTTPS [bad TCP csum]
+   14    0.162500  UDP    192.0.2.10:40002       198.51.100.53:53          54  len=12 DNS [bad IP csum]
+   15    0.175000  UDP    192.0.2.10:40003       198.51.100.53:123         90  len=48 NTP
+   16    0.187500  ARP    02:00:5e:10:00:01      ff:ff:ff:ff:ff:ff         60  EtherType 0x0806 (not decoded)
+   17    0.200000  IPv6   02:00:5e:10:00:01      02:00:5e:10:00:02         74  EtherType 0x86dd (not decoded)
+   18    0.212500  IPv4   02:00:5e:10:00:01      02:00:5e:10:00:02         60  [malformed: ipv4: malformed: IHL 4 is below the minimum of 5]
+
+── Statistics · 200ms ────────────────────────────────────────────────────────
+  Packets        18 shown / 18 seen   3.2 kB
+  Rate           84.7 pkt/s   121.1 kbit/s
+  Problems       1 malformed packet, 2 bad checksums (often checksum offload, see README)
+
+  PROTOCOL  PACKETS  SHARE
+  UDP             6  ━━━━━━━━────────────────  33.3%
+  TCP             5  ━━━━━━━─────────────────  27.8%
+  ICMP            3  ━━━━────────────────────  16.7%
+  IPv4            2  ━━━─────────────────────  11.1%
+  ARP             1  ━───────────────────────   5.6%
+  IPv6            1  ━───────────────────────   5.6%
+
+  TOP    ENDPOINT A                ENDPOINT B             PACKETS      BYTES
+  ICMP   192.0.2.10            <-> 198.51.100.1                 3     1.7 kB
+  IPv4   192.0.2.10            <-> 198.51.100.1                 1      562 B
+  TCP    192.0.2.10:51514      <-> 198.51.100.7:443             4      256 B
+  UDP    192.0.2.10:53000      <-> 198.51.100.53:53             2      169 B
+  TCP    192.0.2.10:51600      <-> 198.51.100.80:80             1      109 B
+  ... and 4 more conversations
+

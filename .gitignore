@@ -1,0 +1,17 @@
+# Local, project-scoped tools (portable Go, Python env, agg...). Never committed.
+.herramientas/
+
+# Build output
+/bin/
+/dist/
+
+# Captures you make yourself may contain real addresses: keep them out of git.
+*.pcap
+*.pcapng
+!testdata/*.pcap
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
